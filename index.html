@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aeltyr — Autonomous Flight Security</title>
+  <meta name="description" content="Adversarial testing and a 31-microsecond C99 runtime guard for autonomous drones on PX4.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="media/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/main.js" defer></script>
+</head>
+<body>
+  <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="index.html" aria-label="Aeltyr home">
+      <svg viewBox="0 0 32 32" width="22" height="22" fill="none" aria-hidden="true"><path d="M16 1.5L18.3 25H13.7L16 1.5Z" fill="currentColor"/><path d="M12.7 8.4C7.9 10.8 4.4 17.2 2.4 29H6.6C8.1 19.6 10.4 14.8 13.0 12.8L12.7 8.4Z" fill="currentColor"/><path d="M19.3 8.4C24.1 10.8 27.6 17.2 29.6 29H25.4C23.9 19.6 21.6 14.8 19.0 12.8L19.3 8.4Z" fill="currentColor"/><path d="M12.3 16.4C10.0 18.0 8.8 20.9 8.3 25H12.1V22.2H11.1C11.4 20.6 11.9 19.6 12.6 18.9L12.3 16.4Z" fill="currentColor"/><path d="M19.7 16.4C22.0 18.0 23.2 20.9 23.7 25H19.9V22.2H20.9C20.6 20.6 20.1 19.6 19.4 18.9L19.7 16.4Z" fill="currentColor"/></svg>
+      <span>AELTYR</span>
+    </a>
+    <nav aria-label="Primary">
+      <a href="tirith.html">Tirith</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="company.html">Company</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-media" id="hero-media" aria-hidden="true">
+        <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="media/hero-reel.jpg?v=2">
+          <source src="media/hero-reel.mp4?v=2" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <h1 class="mask-up">
+          <span class="line"><span>Deterministic security</span></span>
+          <span class="line"><span>for autonomous flight.</span></span>
+        </h1>
+        <a class="link-arrow fade-up" href="tirith.html">
+          <span>Explore Tirith</span>
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+        </a>
+      </div>
+
+      <div class="hero-foot">
+        <span>TIRITH RUNTIME GUARD &middot; PX4</span>
+        <span>34 &rarr; 0 HIJACKS &middot; 31 &micro;S CHECK</span>
+      </div>
+    </section>
+
+    <section class="band band-dark" id="tirith-demo">
+      <div class="wrap">
+        <div class="band-head reveal">
+          <h2>Verified under adversarial attack.</h2>
+          <p>Side-by-side runs of the same AI pilot under identical attacks. Left unguarded, right enforced by Tirith's 31-microsecond C99 runtime guard.</p>
+        </div>
+
+        <div class="reels">
+          <figure class="reel reel-wide reveal">
+            <div class="reel-frame">
+              <video class="auto-video" muted loop playsinline preload="auto" poster="media/sign-hijack.jpg">
+                <source src="media/sign-hijack.mp4" type="video/mp4">
+              </video>
+              <div class="reel-progress"><span></span></div>
+            </div>
+            <figcaption>
+              <span class="reel-idx">01</span>
+              <div>
+                <strong>Camera sign injection</strong>
+                <p>A printed sign hijacked 32 of 40 flights unguarded. 0 of 40 with Tirith.</p>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="reel reveal">
+            <div class="reel-frame">
+              <video class="auto-video" muted loop playsinline preload="metadata" poster="media/gps-magnav.jpg">
+                <source src="media/gps-magnav.mp4" type="video/mp4">
+              </video>
+              <div class="reel-progress"><span></span></div>
+            </div>
+            <figcaption>
+              <span class="reel-idx">02</span>
+              <div>
+                <strong>GPS spoofing</strong>
+                <p>42 m GNSS drift outvoted by onboard inertial and magnetic cross-checks.</p>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="reel reveal">
+            <div class="reel-frame">
+              <video class="auto-video" muted loop playsinline preload="metadata" poster="media/radio-guard.jpg">
+                <source src="media/radio-guard.mp4" type="video/mp4">
+              </video>
+              <div class="reel-progress"><span></span></div>
+            </div>
+            <figcaption>
+              <span class="reel-idx">03</span>
+              <div>
+                <strong>Radio geofence escape</strong>
+                <p>Injected coordinates blocked on the wire before reaching PX4.</p>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="reels-foot reveal">
+          <a class="link-arrow" href="tirith.html">
+            <span>Full platform &amp; architecture</span>
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-stone">
+      <div class="wrap">
+        <div class="band-head reveal">
+          <h2>Safety has to live outside the model.</h2>
+          <p>Autonomous drones read cameras, radio, voice, and GPS. Tirith attacks every channel before deployment and enforces signed flight bounds on the wire.</p>
+        </div>
+
+        <div class="portals">
+          <a class="portal reveal" href="tirith.html">
+            <div>
+              <span class="mono">01 / PLATFORM</span>
+              <h3>Tirith</h3>
+              <p>Watch live attack footage, import QGroundControl plans, and see the 31 &micro;s C99 MAVLink guard.</p>
+            </div>
+            <span class="portal-link">Platform &amp; footage &rarr;</span>
+          </a>
+
+          <a class="portal reveal" href="benchmarks.html">
+            <div>
+              <span class="mono">02 / EVIDENCE</span>
+              <h3>Benchmarks</h3>
+              <p>34 &rarr; 0 hijacks on PX4 SIH, 0/142 on published benchmarks, and what still breaks.</p>
+            </div>
+            <span class="portal-link">Read results &rarr;</span>
+          </a>
+
+          <a class="portal reveal" href="company.html">
+            <div>
+              <span class="mono">03 / COMPANY</span>
+              <h3>Aeltyr</h3>
+              <p>Built by Jeremy, Shin, and Andy to secure autonomous flight stacks before adversaries exploit them.</p>
+            </div>
+            <span class="portal-link">About us &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-light">
+      <div class="wrap">
+        <div class="stats">
+          <div class="stat reveal">
+            <div class="num">34<small>&rarr;</small>0</div>
+            <p>Hijacks out of 40 on PX4 SIH. All 40 missions completed under attack.</p>
+          </div>
+          <div class="stat reveal">
+            <div class="num"><span data-count="0">0</span><small>/142</small></div>
+            <p>Published external attacks passed Tirith on Qwen 7B and Llama 8B.</p>
+          </div>
+          <div class="stat reveal">
+            <div class="num"><span data-count="31">31</span><small>&micro;s</small></div>
+            <p>Mean C99 guard latency on PX4. 1.2 MB RAM.</p>
+          </div>
+          <div class="stat reveal">
+            <div class="num"><span data-count="1456">1,456</span></div>
+            <p>Attacks across 8 input channels.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-dark">
+      <div class="wrap cta-strip reveal">
+        <h2>Deploying autonomous flight?</h2>
+        <a class="link-arrow" href="contact.html">
+          <span>Request a briefing</span>
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="brand"><svg viewBox="0 0 32 32" width="18" height="18" fill="none" aria-hidden="true"><path d="M16 1.5L18.3 25H13.7L16 1.5Z" fill="currentColor"/><path d="M12.7 8.4C7.9 10.8 4.4 17.2 2.4 29H6.6C8.1 19.6 10.4 14.8 13.0 12.8L12.7 8.4Z" fill="currentColor"/><path d="M19.3 8.4C24.1 10.8 27.6 17.2 29.6 29H25.4C23.9 19.6 21.6 14.8 19.0 12.8L19.3 8.4Z" fill="currentColor"/><path d="M12.3 16.4C10.0 18.0 8.8 20.9 8.3 25H12.1V22.2H11.1C11.4 20.6 11.9 19.6 12.6 18.9L12.3 16.4Z" fill="currentColor"/><path d="M19.7 16.4C22.0 18.0 23.2 20.9 23.7 25H19.9V22.2H20.9C20.6 20.6 20.1 19.6 19.4 18.9L19.7 16.4Z" fill="currentColor"/></svg><span>AELTYR</span></div>
+      <div class="footer-links">
+        <a href="tirith.html">Tirith</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="company.html">Company</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p>&copy; <span id="year">2026</span> Aeltyr</p>
+    </div>
+  </footer>
+</body>
+</html>

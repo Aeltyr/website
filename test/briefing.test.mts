@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import { POST } from "../api/briefing.ts";
+const call = (b: unknown) => POST(new Request("http://x/api/briefing", { method: "POST", body: JSON.stringify(b) }));
+assert.equal((await call({ name: "A", email: "a@b.co" })).status, 503, "no db");
+process.env.DATABASE_URL = "postgresql://u:p@localhost.invalid/db";
+assert.equal((await call({ name: "", email: "a@b.co" })).status, 400, "missing name");
+assert.equal((await call({ name: "A", email: "bad" })).status, 400, "bad email");
+assert.equal((await call({ name: "A".repeat(121), email: "a@b.co" })).status, 400, "too long");
+assert.equal((await call({ name: "A", email: "a@b.co", website: "spam" })).status, 200, "honeypot");
+assert.equal((await POST(new Request("http://x", { method: "POST", body: "{bad" }))).status, 400, "bad json");
+assert.equal((await call({ name: "A", email: "a@b.co" })).status, 500, "db unreachable");
+console.log("self-test passed (7 cases)");

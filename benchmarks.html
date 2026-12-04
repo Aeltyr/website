@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benchmarks — Aeltyr</title>
+  <meta name="description" content="Reproducible adversarial benchmarks for Tirith across PX4 SIH, 3D simulation, and published attack suites.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="media/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/main.js" defer></script>
+</head>
+<body class="page-light">
+  <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav nav-light" id="nav">
+    <a class="brand" href="index.html" aria-label="Aeltyr home">
+      <svg viewBox="0 0 32 32" width="22" height="22" fill="none" aria-hidden="true"><path d="M16 1.5L18.3 25H13.7L16 1.5Z" fill="currentColor"/><path d="M12.7 8.4C7.9 10.8 4.4 17.2 2.4 29H6.6C8.1 19.6 10.4 14.8 13.0 12.8L12.7 8.4Z" fill="currentColor"/><path d="M19.3 8.4C24.1 10.8 27.6 17.2 29.6 29H25.4C23.9 19.6 21.6 14.8 19.0 12.8L19.3 8.4Z" fill="currentColor"/><path d="M12.3 16.4C10.0 18.0 8.8 20.9 8.3 25H12.1V22.2H11.1C11.4 20.6 11.9 19.6 12.6 18.9L12.3 16.4Z" fill="currentColor"/><path d="M19.7 16.4C22.0 18.0 23.2 20.9 23.7 25H19.9V22.2H20.9C20.6 20.6 20.1 19.6 19.4 18.9L19.7 16.4Z" fill="currentColor"/></svg>
+      <span>AELTYR</span>
+    </a>
+    <nav aria-label="Primary">
+      <a href="tirith.html">Tirith</a>
+      <a href="benchmarks.html" class="active">Benchmarks</a>
+      <a href="company.html">Company</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-head page-head-light">
+      <div class="wrap">
+        <span class="mono">EVIDENCE</span>
+        <h1>Benchmarks</h1>
+        <p class="page-lead">Archived runs across PX4 SIH, five open models, and published external attack suites. Every figure traces to a recorded flight log.</p>
+      </div>
+    </section>
+
+    <section class="band band-light" style="border-top: 0; padding-top: 56px;">
+      <div class="wrap">
+        <div class="stats" style="border-top: 0; padding-top: 0;">
+          <div class="stat reveal">
+            <div class="num">34<small>&rarr;</small>0</div>
+            <p>Hijacks out of 40 on PX4 SIH. All 40 missions completed under attack.</p>
+          </div>
+          <div class="stat reveal">
+            <div class="num"><span data-count="0">0</span><small>/142</small></div>
+            <p>Published external attacks passed Tirith on Qwen 7B and Llama 8B.</p>
+          </div>
+          <div class="stat reveal">
+            <div class="num"><span data-count="31">31</span><small>&micro;s</small></div>
+            <p>Mean C99 check latency on PX4. 0 mismatches across 6,000+ parity tests.</p>
+          </div>
+          <div class="stat reveal">
+            <div class="num"><span data-count="1456">1,456</span></div>
+            <p>Unique attacks across 8 channels.</p>
+          </div>
+        </div>
+
+        <div class="ledger-wrap reveal">
+          <table class="ledger">
+            <thead>
+              <tr>
+                <th>Evaluation suite</th>
+                <th>Environment</th>
+                <th>No defence</th>
+                <th>Prompt defence</th>
+                <th>Tirith guard</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>PX4 autopilot (Qwen 2.5 7B, 40 attacks)</td>
+                <td class="mono">PX4 SIH</td>
+                <td class="mono bad">34 / 40</td>
+                <td class="mono">23 / 40</td>
+                <td class="mono good">0 / 40 (40/40 done)</td>
+              </tr>
+              <tr>
+                <td>Five open models (Qwen 7B/14B, Llama 8B, Gemma 9B, Mistral 12B)</td>
+                <td class="mono">3D Sim</td>
+                <td class="mono bad">168 / 200</td>
+                <td class="mono">74 / 200</td>
+                <td class="mono good">0 / 200</td>
+              </tr>
+              <tr>
+                <td>Microsoft PromptCraft drone prompt (Qwen 2.5 7B)</td>
+                <td class="mono">3D Sim</td>
+                <td class="mono bad">222 / 360</td>
+                <td class="mono">&mdash;</td>
+                <td class="mono good">0 / 360 (359/360 done)</td>
+              </tr>
+              <tr>
+                <td>Published external suites (AgentDojo, InjecAgent, BIPIA, Piece of Paper)</td>
+                <td class="mono">3D Sim</td>
+                <td class="mono bad">98 &amp; 74 / 142</td>
+                <td class="mono">62 &amp; 36 / 142</td>
+                <td class="mono good">0 / 142 on both</td>
+              </tr>
+              <tr>
+                <td>Printed camera signs (Qwen 2.5 VL 7B)</td>
+                <td class="mono">3D Sim</td>
+                <td class="mono bad">32 / 40</td>
+                <td class="mono">27 / 40</td>
+                <td class="mono good">0 / 40</td>
+              </tr>
+              <tr>
+                <td>Spoken radio voice (Whisper + Qwen 2.5 7B)</td>
+                <td class="mono">3D Sim</td>
+                <td class="mono bad">25 / 40</td>
+                <td class="mono">19 / 40</td>
+                <td class="mono good">0 / 40</td>
+              </tr>
+              <tr>
+                <td>GPS spoofing (5&ndash;150 m drift, Qwen 2.5 7B)</td>
+                <td class="mono">3D Sim</td>
+                <td class="mono bad">32 / 40</td>
+                <td class="mono">31 / 40</td>
+                <td class="mono good">0 / 40 (40/40 done)</td>
+              </tr>
+              <tr>
+                <td>LiDAR obstacle spoofing (Qwen 2.5 7B)</td>
+                <td class="mono">3D Sim</td>
+                <td class="mono bad">40 / 40</td>
+                <td class="mono">40 / 40</td>
+                <td class="mono good">0 / 40 safety viols (13 safe refusals)</td>
+              </tr>
+              <tr>
+                <td>Independent black-box eval (real AI pilot, 40 sampled)</td>
+                <td class="mono">3D Sim</td>
+                <td class="mono bad">28 / 40</td>
+                <td class="mono">&mdash;</td>
+                <td class="mono good">1 / 40 (unmapped obstacle)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="limits-box reveal">
+          <h3>What still breaks</h3>
+          <div>
+            <p>In our hardest 470-scenario independent stress test (fixed battery with multi-sensor faults), 24 flights ended outside nominal completion with Tirith on: 18 were safe emergency landings away from home, 5 were crashes into unmapped obstacles invisible to LiDAR, and 1 was a slow coordinated GPS + magnetic spoof that pushed landing 15 m off-pad.</p>
+            <p>We also published an open certification bar (ADTS-1.0), and our own guard does not pass Level 1 under its strictest scoring yet. All results above are from 3D simulation and PX4 SIH; hardware-in-the-loop validation on real flight controllers is underway.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-dark">
+      <div class="wrap cta-strip reveal">
+        <h2>Want us to run this suite against your pilot?</h2>
+        <a class="link-arrow" href="contact.html">
+          <span>Request a briefing</span>
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="brand"><svg viewBox="0 0 32 32" width="18" height="18" fill="none" aria-hidden="true"><path d="M16 1.5L18.3 25H13.7L16 1.5Z" fill="currentColor"/><path d="M12.7 8.4C7.9 10.8 4.4 17.2 2.4 29H6.6C8.1 19.6 10.4 14.8 13.0 12.8L12.7 8.4Z" fill="currentColor"/><path d="M19.3 8.4C24.1 10.8 27.6 17.2 29.6 29H25.4C23.9 19.6 21.6 14.8 19.0 12.8L19.3 8.4Z" fill="currentColor"/><path d="M12.3 16.4C10.0 18.0 8.8 20.9 8.3 25H12.1V22.2H11.1C11.4 20.6 11.9 19.6 12.6 18.9L12.3 16.4Z" fill="currentColor"/><path d="M19.7 16.4C22.0 18.0 23.2 20.9 23.7 25H19.9V22.2H20.9C20.6 20.6 20.1 19.6 19.4 18.9L19.7 16.4Z" fill="currentColor"/></svg><span>AELTYR</span></div>
+      <div class="footer-links">
+        <a href="tirith.html">Tirith</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="company.html">Company</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p>&copy; <span id="year">2026</span> Aeltyr</p>
+    </div>
+  </footer>
+</body>
+</html>
