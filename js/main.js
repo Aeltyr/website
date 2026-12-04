@@ -57,12 +57,24 @@ function initReveal()       {
   });
 }
 
-function initVideos()       {
-  const videos = document.querySelectorAll                  (".auto-video");
+function initVideos() {
+  const hero = document.querySelector(".hero-video");
+  if (hero) {
+    hero.muted = true;
+    hero.playsInline = true;
+    const tryPlay = () => { hero.play().catch(() => {}); };
+    tryPlay();
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) tryPlay(); });
+    window.addEventListener("pointerdown", tryPlay, { once: true, passive: true });
+  }
+
+  const videos = document.querySelectorAll(".auto-video");
   if (!videos.length) return;
 
   videos.forEach((vid) => {
-    const bar = vid.parentElement?.querySelector             (".reel-progress span");
+    vid.muted = true;
+    vid.playsInline = true;
+    const bar = vid.parentElement?.querySelector(".reel-progress span");
     if (bar) {
       vid.addEventListener("timeupdate", () => {
         if (vid.duration > 0) {
@@ -72,11 +84,14 @@ function initVideos()       {
     }
   });
 
-  if (reducedMotion || !("IntersectionObserver" in window)) return;
+  if (!("IntersectionObserver" in window)) {
+    videos.forEach((v) => v.play().catch(() => {}));
+    return;
+  }
   const io = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
-        const vid = e.target                    ;
+        const vid = e.target;
         if (e.isIntersecting) {
           vid.play().catch(() => {});
         } else {
@@ -84,7 +99,7 @@ function initVideos()       {
         }
       }
     },
-    { threshold: 0.25 },
+    { threshold: 0.15 },
   );
   videos.forEach((v) => io.observe(v));
 }
