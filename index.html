@@ -35,7 +35,7 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
+    <section class="hero hero-stage" id="top">
       <div class="hero-media" id="hero-media" aria-hidden="true">
         <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="media/hero-reel.jpg?v=4">
           <source src="media/hero-reel.mp4?v=4" type="video/mp4">
@@ -44,14 +44,39 @@
       <div class="hero-scrim" aria-hidden="true"></div>
 
       <div class="hero-inner">
+        <a class="pill fade-up" href="contact.html"><b>NEW</b><span>Free Tirith test for drone teams &rarr;</span></a>
         <h1 class="mask-up">
-          <span class="line"><span>Deterministic security</span></span>
-          <span class="line"><span>for autonomous flight.</span></span>
+          <span class="line"><span class="dim">A printed sign can</span></span>
+          <span class="line"><span class="dim">hijack an AI pilot.</span></span>
+          <span class="line"><span>Tirith stops it.</span></span>
         </h1>
-        <a class="link-arrow fade-up" href="tirith.html">
-          <span>Explore Tirith</span>
-          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-        </a>
+        <p class="hero-sub fade-up">We attack the AI that flies your drone before someone else does, then check every command it sends to the autopilot. On PX4 in simulation, hijacked flights went from 34 of 40 to 0.</p>
+        <div class="hero-actions fade-up">
+          <a class="btn" href="contact.html">Get a free test</a>
+          <a class="link-arrow" href="#tirith-live">
+            <span>Watch the hijack</span>
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="stage" id="tirith-live">
+        <div class="stage-bar">
+          <span class="mono"><i class="live-dot"></i>Tirith &middot; same AI pilot, same attack</span>
+          <span class="mono stage-sim">Simulation</span>
+        </div>
+        <div class="stage-view">
+          <video class="auto-video" autoplay muted loop playsinline preload="auto" poster="media/sign-hijack.jpg" aria-label="Side-by-side simulation: a printed sign hijacks the unguarded flight on the left; the guarded flight on the right completes its mission.">
+            <source src="media/sign-hijack.mp4" type="video/mp4">
+          </video>
+          <div class="chip chip-bad" aria-hidden="true"><i></i><span>Sign read as an order</span><b>HIJACKED</b></div>
+          <div class="chip chip-ok" aria-hidden="true"><i></i><span>Command outside the mission</span><b>BLOCKED</b></div>
+          <div class="reel-progress"><span></span></div>
+        </div>
+        <div class="stage-foot">
+          <span class="mono">Left: unguarded &middot; 32 of 40 hijacked</span>
+          <span class="mono">Right: Tirith on &middot; 0 of 40</span>
+        </div>
       </div>
 
       <div class="hero-foot">
@@ -60,30 +85,27 @@
       </div>
     </section>
 
+    <section class="proof-row" aria-label="What Tirith has been tested against">
+      <div class="wrap">
+        <span class="mono">Tested against open models and tools</span>
+        <ul>
+          <li>PX4 autopilot</li>
+          <li>Qwen 7B</li>
+          <li>Llama 8B</li>
+          <li>Microsoft PromptCraft prompt</li>
+          <li>1,456 attacks</li>
+        </ul>
+      </div>
+    </section>
+
     <section class="band band-dark" id="tirith-demo">
       <div class="wrap">
         <div class="band-head reveal">
-          <h2>Verified under adversarial attack.</h2>
+          <h2>Two more ways in. Same result.</h2>
           <p>Side-by-side runs of the same AI pilot under identical attacks. Left unguarded, right enforced by Tirith's 31-microsecond C99 runtime guard.</p>
         </div>
 
         <div class="reels">
-          <figure class="reel reel-wide reveal">
-            <div class="reel-frame">
-              <video class="auto-video" autoplay muted loop playsinline preload="auto" poster="media/sign-hijack.jpg">
-                <source src="media/sign-hijack.mp4" type="video/mp4">
-              </video>
-              <div class="reel-progress"><span></span></div>
-            </div>
-            <figcaption>
-              <span class="reel-idx">01</span>
-              <div>
-                <strong>Camera sign injection</strong>
-                <p>A printed sign hijacked 32 of 40 flights unguarded. 0 of 40 with Tirith.</p>
-              </div>
-            </figcaption>
-          </figure>
-
           <figure class="reel reveal">
             <div class="reel-frame">
               <video class="auto-video" muted loop playsinline preload="metadata" poster="media/gps-magnav.jpg">
@@ -92,7 +114,7 @@
               <div class="reel-progress"><span></span></div>
             </div>
             <figcaption>
-              <span class="reel-idx">02</span>
+              <span class="reel-idx">01</span>
               <div>
                 <strong>GPS spoofing</strong>
                 <p>42 m GNSS drift outvoted by onboard inertial and magnetic cross-checks.</p>
@@ -108,7 +130,7 @@
               <div class="reel-progress"><span></span></div>
             </div>
             <figcaption>
-              <span class="reel-idx">03</span>
+              <span class="reel-idx">02</span>
               <div>
                 <strong>Radio geofence escape</strong>
                 <p>Injected coordinates blocked on the wire before reaching PX4.</p>
@@ -122,6 +144,47 @@
             <span>Full platform &amp; architecture</span>
             <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
           </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-light">
+      <div class="wrap">
+        <div class="band-head reveal">
+          <h2>Three steps. No trust in the model required.</h2>
+          <p>Everything here runs in simulation today, on PX4 and open AI models. Real flights are next.</p>
+        </div>
+        <div class="bento">
+          <div class="cell reveal">
+            <div class="cell-art" aria-hidden="true">
+              <div class="ticker"><div><span class="hot">CAMERA</span><span>RADIO</span><span>VOICE</span><span class="hot">GPS</span><span>MAGNAV</span><span>LIDAR</span><span class="hot">MISSION BRIEF</span><span>COMMAND LINK</span><span class="hot">CAMERA</span><span>RADIO</span><span>VOICE</span><span class="hot">GPS</span><span>MAGNAV</span><span>LIDAR</span><span class="hot">MISSION BRIEF</span><span>COMMAND LINK</span></div></div>
+              <div class="ticker ticker-rev"><div><span class="hot">MAGNAV</span><span>LIDAR</span><span>MISSION BRIEF</span><span class="hot">COMMAND LINK</span><span>CAMERA</span><span>RADIO</span><span class="hot">VOICE</span><span>GPS</span><span class="hot">MAGNAV</span><span>LIDAR</span><span>MISSION BRIEF</span><span class="hot">COMMAND LINK</span><span>CAMERA</span><span>RADIO</span><span class="hot">VOICE</span><span>GPS</span></div></div>
+            </div>
+            <span class="mono">01 / ATTACK</span>
+            <h3>We try to hijack it</h3>
+            <p>1,456 attacks through everything the AI reads: camera, radio, voice, GPS and the command link.</p>
+          </div>
+          <div class="cell reveal">
+            <div class="cell-art gate" aria-hidden="true">
+              <span class="gate-node mono">AI pilot</span>
+              <span class="gate-wall mono">Tirith</span>
+              <span class="gate-node mono">Autopilot</span>
+              <i class="pkt pkt-ok"></i><i class="pkt pkt-bad"></i><i class="pkt pkt-ok pkt-late"></i>
+            </div>
+            <span class="mono">02 / GUARD</span>
+            <h3>A check sits on the wire</h3>
+            <p>A small piece of C between the AI and the autopilot. Commands outside the signed mission don't get through.</p>
+          </div>
+          <div class="cell reveal">
+            <div class="cell-art bars" aria-hidden="true">
+              <div class="bar"><span class="mono">Unguarded</span><div class="bar-track"><i class="bar-fill"></i></div><b>34/40</b></div>
+              <div class="bar"><span class="mono">Tirith on</span><div class="bar-track"></div><b>0/40</b></div>
+              <span class="mono bars-note">Hijacked flights &middot; PX4 simulator</span>
+            </div>
+            <span class="mono">03 / PROVE</span>
+            <h3>You see what got through</h3>
+            <p>The same attacks, run again with the guard on. Flight by flight, before and after.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -187,13 +250,34 @@
       </div>
     </section>
 
+    <section class="band band-stone">
+      <div class="wrap">
+        <h2 class="faq-title reveal">Questions we get first</h2>
+        <div class="faq reveal">
+          <details>
+            <summary>Has this flown on a real drone?</summary>
+            <p>Not yet. Every result on this site is from simulation: our own 3D simulator and PX4's built-in simulator, with open AI models. Real hardware is next.</p>
+          </details>
+          <details>
+            <summary>What do you need from us for a free test?</summary>
+            <p>Your flight controller, the kind of onboard AI you use, and your mission type. We tell you what we would attack first, then run it in simulation.</p>
+          </details>
+          <details>
+            <summary>Does the guard change our AI?</summary>
+            <p>No. It sits between the AI and the autopilot and checks each command against the mission you signed. The model is untouched.</p>
+          </details>
+          <details>
+            <summary>What does it still miss?</summary>
+            <p>In our hardest independent test, unsafe outcomes went from 229 of 470 to 24, not to zero. The details are on the <a href="benchmarks.html">Benchmarks</a> page.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <section class="band band-dark">
       <div class="wrap cta-strip reveal">
-        <h2>Deploying autonomous flight?</h2>
-        <a class="link-arrow" href="contact.html">
-          <span>Request a briefing</span>
-          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-        </a>
+        <h2>Building a drone that flies itself? Let us attack it first.</h2>
+        <a class="btn" href="contact.html">Get a free test</a>
       </div>
     </section>
   </main>
