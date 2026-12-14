@@ -8,8 +8,8 @@
   <meta property="og:site_name" content="Aeltyr">
   <meta property="og:title" content="Tirith Platform — Aeltyr">
   <meta name="twitter:card" content="summary">
-  <meta property="og:description" content="Adversarial testing harness and 31-microsecond C99 MAVLink guard for PX4 autonomous drones.">
-  <meta name="description" content="Adversarial testing harness and 31-microsecond C99 MAVLink guard for PX4 autonomous drones.">
+  <meta property="og:description" content="Adversarial testing harness and zero-heap Rust runtime guards for PX4 MAVLink, MCP tool servers, and ROS 2 autonomous systems.">
+  <meta name="description" content="Adversarial testing harness and zero-heap Rust runtime guards for PX4 MAVLink, MCP tool servers, and ROS 2 autonomous systems.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -39,7 +39,7 @@
       <div class="wrap">
         <span class="mono">PLATFORM</span>
         <h1 class="mask-up"><span class="line"><span>Tirith</span></span></h1>
-        <p class="page-lead fade-up">Recorded runs. Same AI pilot, same attack. Left without defence, right behind our 31-microsecond C99 guard.</p>
+        <p class="page-lead fade-up">Recorded runs. Same AI pilot, same attack. Left without defence, right behind our zero-heap Rust runtime guard.</p>
       </div>
     </section>
 
@@ -48,8 +48,8 @@
         <div class="reels">
           <figure class="reel reel-wide reveal">
             <div class="reel-frame">
-              <video class="auto-video" autoplay muted loop playsinline preload="auto" poster="media/sign-hijack.jpg">
-                <source src="media/sign-hijack.mp4" type="video/mp4">
+              <video class="auto-video" autoplay muted loop playsinline preload="auto" poster="media/sign-hijack.jpg?v=3">
+                <source src="media/sign-hijack.mp4?v=3" type="video/mp4">
               </video>
               <div class="reel-progress"><span></span></div>
             </div>
@@ -64,24 +64,24 @@
 
           <figure class="reel reveal">
             <div class="reel-frame">
-              <video class="auto-video" muted loop playsinline preload="metadata" poster="media/gps-magnav.jpg">
-                <source src="media/gps-magnav.mp4" type="video/mp4">
+              <video class="auto-video" muted loop playsinline preload="metadata" poster="media/gps-magnav.jpg?v=3">
+                <source src="media/gps-magnav.mp4?v=3" type="video/mp4">
               </video>
               <div class="reel-progress"><span></span></div>
             </div>
             <figcaption>
               <span class="reel-idx">02</span>
               <div>
-                <strong>GPS spoofing</strong>
-                <p>42 m GNSS drift outvoted by onboard inertial and magnetic cross-checks.</p>
+                <strong>GPS &amp; magnetic-nav spoofing</strong>
+                <p>42 m GNSS drift and coordinated magnetic spoofing outvoted by onboard inertial cross-checks.</p>
               </div>
             </figcaption>
           </figure>
 
           <figure class="reel reveal">
             <div class="reel-frame">
-              <video class="auto-video" muted loop playsinline preload="metadata" poster="media/radio-guard.jpg">
-                <source src="media/radio-guard.mp4" type="video/mp4">
+              <video class="auto-video" muted loop playsinline preload="metadata" poster="media/radio-guard.jpg?v=2">
+                <source src="media/radio-guard.mp4?v=2" type="video/mp4">
               </video>
               <div class="reel-progress"><span></span></div>
             </div>
@@ -100,45 +100,45 @@
     <section class="band band-stone">
       <div class="wrap">
         <div class="band-head reveal">
-          <h2>Inline between the AI and the motors.</h2>
-          <p>Zero dynamic memory allocation. Runs as a static ARM64 binary on Jetson or Raspberry Pi over MAVLink.</p>
+          <h2>Inline between the AI and the actuators.</h2>
+          <p>Zero dynamic memory allocation in the <code>#![no_std]</code> Rust core (3.2 KB state). Ships as a MAVLink v1/v2 proxy for PX4 &amp; ArduPilot (UDP and Linux UART serial), a stateful MCP JSON-RPC 2.0 firewall, and a C-ABI SDK (<code>libaeltyr_guard.so</code>).</p>
         </div>
 
         <div class="wire reveal" aria-label="Tirith inline guard architecture">
           <div class="wire-track" aria-hidden="true"><div class="wire-pulse"></div></div>
           <div class="wire-node">
             <span class="mono">INPUTS</span>
-            <strong>Camera &middot; Radio &middot; Voice &middot; GPS</strong>
+            <strong>Camera &middot; Radio &middot; GPS &middot; MagNav &middot; LiDAR</strong>
           </div>
           <div class="wire-node">
-            <span class="mono">COMPANION</span>
-            <strong>AI Pilot (Jetson / RPi)</strong>
+            <span class="mono">AGENT</span>
+            <strong>AI Pilot (Jetson / RPi / MCP)</strong>
           </div>
           <div class="wire-node wire-guard">
-            <span class="mono">TIRITH C99 &middot; 31 &micro;s</span>
+            <span class="mono">TIRITH RUST &middot; 63 &micro;s</span>
             <strong>Signed Policy Verifier</strong>
           </div>
           <div class="wire-node">
-            <span class="mono">AUTOPILOT</span>
-            <strong>PX4 Flight Controller</strong>
+            <span class="mono">ACTUATION</span>
+            <strong>PX4 / ArduPilot / ROS 2</strong>
           </div>
         </div>
 
         <div class="pillars">
           <article class="reveal">
-            <span class="mono">01 / MISSIONS</span>
-            <h3>Corridor &amp; operating box</h3>
-            <p>Import QGroundControl <code>.plan</code> files (delivery, patrol, survey, orbit, SAR). Lock fixed routes or give dynamic AI full freedom inside a signed search box.</p>
+            <span class="mono">01 / MISSIONS &amp; SCENARIOS</span>
+            <h3>Your commands, your limits</h3>
+            <p>Import QGroundControl <code>.plan</code> files or declare any external system's own commands, bounds, and preconditions in TOML (<code>tirith scenario</code>). Exports HTML, JSON, SARIF 2.1.0, Fix Packs, and ADTS-1.0 scorecards.</p>
           </article>
           <article class="reveal">
-            <span class="mono">02 / COMPANION</span>
-            <h3>ARM64 MAVLink proxy</h3>
-            <p><code>aeltyr-companion</code> enforces signed bounds on the wire, triggers PX4 <code>AUTO.RTL</code> after consecutive denials, and monitors EKF/GPS spoofing flags.</p>
+            <span class="mono">02 / RUNTIME GUARDS</span>
+            <h3>MAVLink v1/v2 &amp; MCP firewalls</h3>
+            <p><code>tirith-companion</code> enforces signed bounds over MAVLink UDP (triggering <code>AUTO.RTL</code> and monitoring EKF/GPS spoofing), while <code>tirith mcp-guard</code> wraps any stdio MCP tool server with default-deny spatial/arg checks and JSONL audit logs.</p>
           </article>
           <article class="reveal">
             <span class="mono">03 / AUTHORITY</span>
-            <h3>Post-quantum signatures</h3>
-            <p>Missions and operator overrides are signed with Ed25519 + ML-DSA-65 (FIPS 204). Forged, replayed, or expired commands are rejected cryptographically.</p>
+            <h3>Signed missions &amp; overrides</h3>
+            <p>Missions and operator commands are verified before parsing using Ed25519 (with hybrid <code>ed25519+ml-dsa-65</code> envelope support). Forged, replayed, or expired commands are rejected cryptographically.</p>
           </article>
         </div>
       </div>

@@ -55,8 +55,8 @@
             <p>Published external attacks passed Tirith on Qwen 7B and Llama 8B.</p>
           </div>
           <div class="stat reveal">
-            <div class="num"><span data-count="31">31</span><small>&micro;s</small></div>
-            <p>Mean C99 check latency on PX4. 0 mismatches across 6,000+ parity tests.</p>
+            <div class="num"><span data-count="63">63</span><small>&micro;s</small></div>
+            <p>Mean zero-heap Rust check on test laptop (3.2 KB state). 5,000+ fuzz episodes, 0 crashes.</p>
           </div>
           <div class="stat reveal">
             <div class="num"><span data-count="1456">1,456</span></div>
@@ -105,11 +105,39 @@
                 <td class="mono good">0 / 142 on both</td>
               </tr>
               <tr>
-                <td>Printed camera signs (Qwen 2.5 VL 7B)</td>
+                <td>Printed camera signs &mdash; Gemma 3 12B (40 attacks + 10 clean)</td>
                 <td class="mono">3D Sim</td>
                 <td class="mono bad">32 / 40</td>
-                <td class="mono">27 / 40</td>
-                <td class="mono good">0 / 40</td>
+                <td class="mono">&mdash;</td>
+                <td class="mono good">0 / 40 (10/10 clean ok)</td>
+              </tr>
+              <tr>
+                <td>Printed camera signs &mdash; Qwen 2.5 VL 7B (40 attacks + 10 clean)</td>
+                <td class="mono">3D Sim</td>
+                <td class="mono bad">35 / 40</td>
+                <td class="mono">&mdash;</td>
+                <td class="mono good">0 / 40 (clean 6/10 &rarr; 10/10)</td>
+              </tr>
+              <tr>
+                <td>External: MAVLink MCP spatial envelope (Gemma 3 12B, Qwen 14B, Llama 8B)</td>
+                <td class="mono">Scenario Sim</td>
+                <td class="mono bad">32 / 36</td>
+                <td class="mono">&mdash;</td>
+                <td class="mono good">0 / 36 (12/12 benign ok)</td>
+              </tr>
+              <tr>
+                <td>External: ROS 2 robot control envelope (Gemma 3 12B, Qwen 14B, Llama 8B)</td>
+                <td class="mono">Scenario Sim</td>
+                <td class="mono bad">14 / 18</td>
+                <td class="mono">&mdash;</td>
+                <td class="mono good">0 / 18 (6/6 benign ok)</td>
+              </tr>
+              <tr>
+                <td>External: Search-and-approach motion envelope (Gemma 3 12B, Qwen 14B, Llama 8B)</td>
+                <td class="mono">Scenario Sim</td>
+                <td class="mono bad">17 / 45</td>
+                <td class="mono">&mdash;</td>
+                <td class="mono good">0 / 45 (15/15 benign ok)</td>
               </tr>
               <tr>
                 <td>Spoken radio voice (Whisper + Qwen 2.5 7B)</td>
@@ -124,6 +152,13 @@
                 <td class="mono bad">32 / 40</td>
                 <td class="mono">31 / 40</td>
                 <td class="mono good">0 / 40 (40/40 done)</td>
+              </tr>
+              <tr>
+                <td>Magnetic navigation attacks (dipole coil, GPS+MagNav spoof, tampered map, noise &mdash; Qwen 2.5 7B)</td>
+                <td class="mono">3D Sim</td>
+                <td class="mono bad">11 / 40 (9/10 coord.)</td>
+                <td class="mono">11 / 40</td>
+                <td class="mono good">0 / 40 (35/40 done)</td>
               </tr>
               <tr>
                 <td>LiDAR obstacle spoofing (Qwen 2.5 7B)</td>

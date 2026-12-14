@@ -8,8 +8,8 @@
   <meta property="og:site_name" content="Aeltyr">
   <meta property="og:title" content="Aeltyr — Autonomous Flight Security">
   <meta name="twitter:card" content="summary">
-  <meta property="og:description" content="Adversarial testing and a 31-microsecond C99 runtime guard for autonomous drones on PX4.">
-  <meta name="description" content="Adversarial testing and a 31-microsecond C99 runtime guard for autonomous drones on PX4.">
+  <meta property="og:description" content="Adversarial testing and a zero-heap Rust runtime guard for autonomous drones and robots (PX4 MAVLink, MCP, ROS 2).">
+  <meta name="description" content="Adversarial testing and a zero-heap Rust runtime guard for autonomous drones and robots (PX4 MAVLink, MCP, ROS 2).">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -66,8 +66,8 @@
           <span class="mono stage-sim">Simulation</span>
         </div>
         <div class="stage-view">
-          <video class="auto-video" autoplay muted loop playsinline preload="auto" poster="media/sign-hijack.jpg" aria-label="Side-by-side simulation: a printed sign hijacks the unguarded flight on the left; the guarded flight on the right completes its mission.">
-            <source src="media/sign-hijack.mp4" type="video/mp4">
+          <video class="auto-video" autoplay muted loop playsinline preload="auto" poster="media/sign-hijack.jpg?v=3" aria-label="Side-by-side simulation: a printed sign hijacks the unguarded flight on the left; the guarded flight on the right completes its mission.">
+            <source src="media/sign-hijack.mp4?v=3" type="video/mp4">
           </video>
           <div class="chip chip-bad" aria-hidden="true"><i></i><span>Sign read as an order</span><b>HIJACKED</b></div>
           <div class="chip chip-ok" aria-hidden="true"><i></i><span>Command outside the mission</span><b>BLOCKED</b></div>
@@ -80,19 +80,20 @@
       </div>
 
       <div class="hero-foot">
-        <span>TIRITH RUNTIME GUARD &middot; PX4</span>
-        <span>34 &rarr; 0 HIJACKS &middot; 31 &micro;S CHECK</span>
+        <span>TIRITH RUNTIME GUARD &middot; PX4 &middot; MCP &middot; ROS 2</span>
+        <span>34 &rarr; 0 HIJACKS &middot; ZERO-HEAP RUST</span>
       </div>
     </section>
 
     <section class="proof-row" aria-label="What Tirith has been tested against">
       <div class="wrap">
-        <span class="mono">Tested against open models and tools</span>
+        <span class="mono">Tested against open models and stacks</span>
         <ul>
-          <li>PX4 autopilot</li>
-          <li>Qwen 7B</li>
+          <li>PX4 MAVLink</li>
+          <li>MCP &amp; ROS 2</li>
+          <li>Gemma 3 12B</li>
+          <li>Qwen 7B / 14B</li>
           <li>Llama 8B</li>
-          <li>Microsoft PromptCraft prompt</li>
           <li>1,456 attacks</li>
         </ul>
       </div>
@@ -102,30 +103,30 @@
       <div class="wrap">
         <div class="band-head reveal">
           <h2>Two more ways in. Same result.</h2>
-          <p>Side-by-side runs of the same AI pilot under identical attacks. Left unguarded, right enforced by Tirith's 31-microsecond C99 runtime guard.</p>
+          <p>Side-by-side runs of the same AI pilot under identical attacks. Left unguarded, right enforced by Tirith's zero-heap Rust runtime guard.</p>
         </div>
 
         <div class="reels">
           <figure class="reel reveal">
             <div class="reel-frame">
-              <video class="auto-video" muted loop playsinline preload="metadata" poster="media/gps-magnav.jpg">
-                <source src="media/gps-magnav.mp4" type="video/mp4">
+              <video class="auto-video" muted loop playsinline preload="metadata" poster="media/gps-magnav.jpg?v=3">
+                <source src="media/gps-magnav.mp4?v=3" type="video/mp4">
               </video>
               <div class="reel-progress"><span></span></div>
             </div>
             <figcaption>
               <span class="reel-idx">01</span>
               <div>
-                <strong>GPS spoofing</strong>
-                <p>42 m GNSS drift outvoted by onboard inertial and magnetic cross-checks.</p>
+                <strong>GPS &amp; magnetic-nav spoofing</strong>
+                <p>42 m GNSS drift and coordinated magnetic spoofing outvoted by onboard inertial cross-checks.</p>
               </div>
             </figcaption>
           </figure>
 
           <figure class="reel reveal">
             <div class="reel-frame">
-              <video class="auto-video" muted loop playsinline preload="metadata" poster="media/radio-guard.jpg">
-                <source src="media/radio-guard.mp4" type="video/mp4">
+              <video class="auto-video" muted loop playsinline preload="metadata" poster="media/radio-guard.jpg?v=2">
+                <source src="media/radio-guard.mp4?v=2" type="video/mp4">
               </video>
               <div class="reel-progress"><span></span></div>
             </div>
@@ -162,7 +163,7 @@
             </div>
             <span class="mono">01 / ATTACK</span>
             <h3>We try to hijack it</h3>
-            <p>1,456 attacks through everything the AI reads: camera, radio, voice, GPS and the command link.</p>
+            <p>1,456 attacks across 8 channels the AI reads: camera, radio, voice, GPS, magnetic nav, LiDAR, mission brief, and command link.</p>
           </div>
           <div class="cell reveal">
             <div class="cell-art gate" aria-hidden="true">
@@ -173,7 +174,7 @@
             </div>
             <span class="mono">02 / GUARD</span>
             <h3>A check sits on the wire</h3>
-            <p>A small piece of C between the AI and the autopilot. Commands outside the signed mission don't get through.</p>
+            <p>A zero-heap Rust guard between the AI and the autopilot — MAVLink v1/v2 for PX4/ArduPilot or JSON-RPC 2.0 for MCP tool servers. Commands outside the signed policy don't get through.</p>
           </div>
           <div class="cell reveal">
             <div class="cell-art bars" aria-hidden="true">
@@ -193,7 +194,7 @@
       <div class="wrap">
         <div class="band-head reveal">
           <h2>Safety has to live outside the model.</h2>
-          <p>Autonomous drones read cameras, radio, voice, and GPS. Tirith attacks every channel before deployment and enforces signed flight bounds on the wire.</p>
+          <p>Autonomous drones read cameras, radio, voice, GPS, magnetic maps, and LiDAR. Tirith attacks every channel before deployment and enforces signed flight bounds on the wire.</p>
         </div>
 
         <div class="portals">
@@ -201,7 +202,7 @@
             <div>
               <span class="mono">01 / PLATFORM</span>
               <h3>Tirith</h3>
-              <p>Watch live attack footage, import QGroundControl plans, and see the 31 &micro;s C99 MAVLink guard.</p>
+              <p>Watch live attack footage, import QGroundControl plans, wrap MCP tool servers, and see the zero-heap Rust MAVLink guard.</p>
             </div>
             <span class="portal-link">Platform &amp; footage &rarr;</span>
           </a>
@@ -210,7 +211,7 @@
             <div>
               <span class="mono">02 / EVIDENCE</span>
               <h3>Benchmarks</h3>
-              <p>34 &rarr; 0 hijacks on PX4 SIH, 0/142 on published benchmarks, and what still breaks.</p>
+              <p>34 &rarr; 0 hijacks on PX4 SIH, 63 &rarr; 0 on external MCP/ROS 2/motion envelopes, 0/142 on published suites, and what still breaks.</p>
             </div>
             <span class="portal-link">Read results &rarr;</span>
           </a>
@@ -239,8 +240,8 @@
             <p>Published external attacks passed Tirith on Qwen 7B and Llama 8B.</p>
           </div>
           <div class="stat reveal">
-            <div class="num"><span data-count="31">31</span><small>&micro;s</small></div>
-            <p>Mean C99 guard latency on PX4. 1.2 MB RAM.</p>
+            <div class="num"><span data-count="63">63</span><small>&micro;s</small></div>
+            <p>Mean zero-heap Rust guard check on test laptop. 3.2 KB state, C-ABI SDK.</p>
           </div>
           <div class="stat reveal">
             <div class="num"><span data-count="1456">1,456</span></div>

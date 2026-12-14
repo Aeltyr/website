@@ -61,7 +61,7 @@
           <div class="principle reveal">
             <span class="mono">01</span>
             <h3>Never ask a model to police itself.</h3>
-            <p>Prompt defences failed 74 of 200 times across five open models. Flight safety has to live in deterministic C99 code outside the AI, verifying every MAVLink command before it reaches the motors.</p>
+            <p>Prompt defences failed 74 of 200 times across five open models, and 63 of 99 times across external MAVLink MCP, ROS 2, and search-and-approach envelopes. Safety has to live in deterministic zero-heap Rust outside the AI, verifying every command before it reaches the actuators.</p>
           </div>
           <div class="principle reveal">
             <span class="mono">02</span>
@@ -133,7 +133,7 @@
       <div class="wrap">
         <div class="band-head reveal">
           <h2>Built, not pitched.</h2>
-          <p>From an offline drone navigation prototype to a 31-microsecond C99 MAVLink guard verified on PX4.</p>
+          <p>From an offline drone navigation prototype to a pure-Rust adversarial suite, MAVLink v1/v2 proxy, and MCP runtime guard.</p>
         </div>
 
         <div class="milestones">
@@ -145,12 +145,12 @@
           <div class="milestone reveal">
             <span class="mono">HARNESS</span>
             <strong>1,456 attacks &middot; 8 channels</strong>
-            <p>Text, printed signs, radio voice, GPS, LiDAR, MagNav, and forged operator links across 5 open models.</p>
+            <p>Text, printed signs, radio voice, GPS, LiDAR, MagNav, and forged operator links across open models and external MCP/ROS 2 envelopes.</p>
           </div>
           <div class="milestone reveal">
             <span class="mono">RUNTIME</span>
-            <strong>31 &micro;s C99 MAVLink guard</strong>
-            <p>Zero-dependency C99 core, Ed25519 + ML-DSA signing, QGC .plan import, 34 &rarr; 0 hijacks on PX4 SIH.</p>
+            <strong>Zero-heap Rust guards</strong>
+            <p><code>#![no_std]</code> Rust core (63 &micro;s, 3.2 KB state), C-ABI SDK, MAVLink v1/v2 companion, MCP JSON-RPC firewall, Ed25519 signing, 34 &rarr; 0 on PX4 SIH.</p>
           </div>
           <div class="milestone reveal">
             <span class="mono">NEXT</span>
